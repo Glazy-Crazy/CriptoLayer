@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1780877167478",
+    "username": "diego",
+    "salt": "b6621bf1318000c83393c16f0429fa9f",
+    "hash": "$2a$10$E3GmgZ03XytyhEjLn2VW1eotWialkGjI8x/aqANxuN8wxU24F3TVm",
+    "createdAt": "2026-06-08T00:06:07.478Z"
+  },
+  {
+    "id": "1780877830094",
+    "username": "teste1",
+    "salt": "ae674288dd6b5def9c83ad13f928a240",
+    "hash": "$2a$10$wcnRUbbZQQNZjcpeGAj2vuCSmYdNRLYtieqO5BDmF3JKO0jE7B1rK",
+    "createdAt": "2026-06-08T00:17:10.094Z"
+  }
+]

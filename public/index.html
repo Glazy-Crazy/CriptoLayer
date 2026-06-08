@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CriptoLayer - Cadastro, Login e Criptografia em Camadas</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Folha de Estilos Customizada -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background-decorations">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1 class="logo-text">Cripto<span>Layer</span></h1>
+      <p class="subtitle">Demonstração interativa de armazenamento seguro de senhas através de criptografia em camadas</p>
+    </header>
+
+    <!-- Sistema de Abas -->
+    <nav class="tab-navigation" id="main-tabs">
+      <button class="tab-btn active" data-tab="login-section" id="btn-tab-login">Entrar</button>
+      <button class="tab-btn" data-tab="register-section" id="btn-tab-register">Cadastrar</button>
+      <button class="tab-btn" data-tab="debug-section" id="btn-tab-debug">Depurador Visual</button>
+    </nav>
+
+    <div class="content-wrapper">
+      
+      <!-- Seção: Login -->
+      <section id="login-section" class="tab-content active">
+        <div class="card">
+          <h2>Acesse sua conta</h2>
+          <p class="card-desc">As credenciais informadas passarão pelo pipeline de criptografia antes da validação no servidor.</p>
+          
+          <form id="login-form">
+            <div class="input-group">
+              <label for="login-username">Nome de Usuário</label>
+              <input type="text" id="login-username" required placeholder="Digite seu usuário" autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+              <label for="login-password">Senha</label>
+              <input type="password" id="login-password" required placeholder="Digite sua senha" autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-submit-login">Realizar Login</button>
+          </form>
+          
+          <div id="login-feedback" class="feedback-message"></div>
+        </div>
+      </section>
+
+      <!-- Seção: Cadastro -->
+      <section id="register-section" class="tab-content">
+        <div class="card">
+          <h2>Criar nova conta</h2>
+          <p class="card-desc">Cadastre-se. A senha fornecida será criptografada em camadas usando Salt e Pepper individuais antes do armazenamento.</p>
+          
+          <form id="register-form">
+            <div class="input-group">
+              <label for="register-username">Nome de Usuário</label>
+              <input type="text" id="register-username" required placeholder="Escolha um usuário (mín. 3 caracteres)" autocomplete="username">
+            </div>
+            
+            <div class="input-group">
+              <label for="register-password">Senha de Acesso</label>
+              <input type="password" id="register-password" required placeholder="Crie uma senha forte (mín. 6 caracteres)" autocomplete="new-password">
+              <div class="strength-meter-container">
+                <div id="password-strength-bar" class="strength-bar"></div>
+              </div>
+              <span id="password-strength-text" class="strength-text">Força da senha</span>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btn-submit-register">Finalizar Cadastro</button>
+          </form>
+
+          <div id="register-feedback" class="feedback-message"></div>
+        </div>
+      </section>
+
+      <!-- Seção: Depurador Visual -->
+      <section id="debug-section" class="tab-content">
+        <div class="card debug-card">
+          <h2>Depurador Visual de Senhas</h2>
+          <p class="card-desc">Digite qualquer senha abaixo para visualizar a transformação dela ao longo de todas as etapas de criptografia em tempo real.</p>
+          
+          <div class="debug-inputs">
+            <div class="input-group flex-1">
+              <label for="debug-password">Senha para Teste</label>
+              <input type="text" id="debug-password" placeholder="Digite uma senha de teste..." value="MinhaSenhaForte@2026">
+            </div>
+            <div class="input-group">
+              <label for="debug-salt">Salt (Simulado ou Gerado)</label>
+              <div class="salt-input-wrapper">
+                <input type="text" id="debug-salt" placeholder="Salt aleatório" readonly>
+                <button type="button" id="btn-regenerate-salt" class="btn-secondary">Novo Salt</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pipeline Visual -->
+          <div class="pipeline-container">
+            
+            <!-- Etapa 1 -->
+            <div class="pipeline-step" id="step-original">
+              <div class="step-badge">1</div>
+              <div class="step-info">
+                <h3>Senha Original</h3>
+                <p>A entrada bruta digitada pelo usuário.</p>
+              </div>
+              <div class="step-data font-mono" id="val-original">-</div>
+            </div>
+
+            <div class="pipeline-arrow">↓</div>
+
+            <!-- Etapa 2 -->
+            <div class="pipeline-step" id="step-normalized">
+              <div class="step-badge">2</div>
+              <div class="step-info">
+                <h3>Normalização Unicode</h3>
+                <p>Aplica NFKC para padronizar caracteres (ex: diferenças de diacríticos e acentos).</p>
+              </div>
+              <div class="step-data font-mono" id="val-normalized">-</div>
+            </div>
+
+            <div class="pipeline-arrow">↓</div>
+
+            <!-- Etapa 3 -->
+            <div class="pipeline-step" id="step-salt">
+              <div class="step-badge">3</div>
+              <div class="step-info">
+                <h3>Concatenação do Salt</h3>
+                <p>O Salt é um valor único aleatório anexado para evitar ataques com Tabelas Rainbow.</p>
+              </div>
+              <div class="step-data font-mono" id="val-salt">-</div>
+            </div>
+
+            <div class="pipeline-arrow">↓</div>
+
+            <!-- Etapa 4 -->
+            <div class="pipeline-step" id="step-pepper">
+              <div class="step-badge">4</div>
+              <div class="step-info">
+                <h3>HMAC-SHA256 (com Pepper)</h3>
+                <p>Combina a senha e o Salt usando o Pepper (segredo do servidor) como chave, reduzindo a entrada para 64 bytes e protegendo contra vazamentos de banco.</p>
+              </div>
+              <div class="step-data font-mono" id="val-pepper">-</div>
+            </div>
+
+            <div class="pipeline-arrow">↓</div>
+
+            <!-- Etapa 5 -->
+            <div class="pipeline-step" id="step-final">
+              <div class="step-badge">5</div>
+              <div class="step-info">
+                <h3>Algoritmo Bcrypt (Custo 10)</h3>
+                <p>O hash lento resultante pronto para persistência. O tempo de cálculo protege contra ataques de força bruta.</p>
+              </div>
+              <div class="step-data font-mono" id="val-final">-</div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Seção de Sucesso Pós-Login (Oculta por padrão) -->
+    <section id="success-screen" class="card success-card hidden">
+      <div class="success-icon-container">
+        <svg class="checkmark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h2 class="success-title">Login realizado com sucesso!</h2>
+      <p class="success-message">Você está autenticado no sistema CriptoLayer com segurança criptográfica em camadas.</p>
+      <div class="user-profile-badge">
+        <span class="user-label">Sessão ativa:</span>
+        <span id="logged-username" class="user-value">-</span>
+      </div>
+      <button type="button" id="btn-back-to-test" class="btn-primary">Fazer outro teste</button>
+    </section>
+
+    <!-- Painel de Log de Usuários Cadastrados (Apenas Leitura no Client) -->
+    <section class="registered-users-section" id="users-section">
+      <div class="card border-highlight">
+        <div class="users-header">
+          <h2>Usuários Salvos no Banco</h2>
+          <span class="badge" id="users-count">0 usuários</span>
+        </div>
+        <p class="card-desc">Visualização simulada do banco de dados contendo os Salts únicos e Hashes criados em camadas.</p>
+        <div class="table-container">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Salt (32 hex)</th>
+                <th>Hash Final (Bcrypt)</th>
+                <th>Criado em</th>
+              </tr>
+            </thead>
+            <tbody id="users-list-body">
+              <tr>
+                <td colspan="4" class="empty-table">Nenhum usuário cadastrado localmente no momento.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer-info">
+    <p>Projeto de Criptografia desenvolvido em Node.js e Express.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
